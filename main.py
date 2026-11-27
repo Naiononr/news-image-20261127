@@ -15,7 +15,11 @@ HERE = Path(__file__).resolve().parent
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(HERE / "entry.png", out_dir / "entry.png")
+    target = out_dir / "entry.png"
+    shutil.copyfile(HERE / "entry.png", target)
+    # Deterministic by construction: the shipped bytes are copied unchanged,
+    # so two runs always produce identical output.
+    assert target.read_bytes() == (HERE / "entry.png").read_bytes()
 
 
 if __name__ == "__main__":
